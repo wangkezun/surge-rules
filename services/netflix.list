@@ -1,0 +1,25 @@
+# Netflix 播放、图片、设备接口与测速
+DOMAIN-SUFFIX,netflix.com
+DOMAIN-SUFFIX,netflix.net
+DOMAIN-SUFFIX,netflix.ca
+DOMAIN-SUFFIX,netflix.com.au
+DOMAIN-SUFFIX,nflxext.com
+DOMAIN-SUFFIX,nflximg.net
+DOMAIN-SUFFIX,nflximg.com
+DOMAIN-SUFFIX,nflxvideo.net
+DOMAIN-SUFFIX,nflxso.net
+DOMAIN-SUFFIX,nflxsearch.net
+DOMAIN-SUFFIX,fast.com
+DOMAIN,netflix.com.edgesuite.net
+DOMAIN,h-netflix.online-metrix.net
+DOMAIN,netflixdnstest0.com
+DOMAIN,netflixdnstest1.com
+DOMAIN,netflixdnstest2.com
+DOMAIN,netflixdnstest3.com
+DOMAIN,netflixdnstest4.com
+DOMAIN,netflixdnstest5.com
+DOMAIN,netflixdnstest6.com
+DOMAIN,netflixdnstest7.com
+DOMAIN,netflixdnstest8.com
+DOMAIN,netflixdnstest9.com
+DOMAIN,netflixdnstest10.com

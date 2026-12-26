@@ -15,6 +15,10 @@
 | `services/microsoft-cdn.list` | Windows、Office 与开发工具下载 | `🏠国内CDN` |
 | `services/onedrive.list` | OneDrive、文件存储和 SharePoint | `☁️OneDrive` |
 | `services/microsoft.list` | Microsoft 账号、Office、Windows、Bing 与 Xbox | `Ⓜ️Microsoft` |
+| `services/bilibili.list` | 哔哩哔哩、直播、图片及视频分发 | `📺Bilibili` |
+| `services/youtube.list` | YouTube、视频分发、缩略图及专用 API | `▶️YouTube` |
+| `services/google.list` | Google 搜索、账号、Gmail、API 和共享资源 | `🔍Google` |
+| `services/netflix.list` | Netflix 播放、图片、设备接口与测速 | `🎬Netflix` |
 | `services/game-mods.list` | mod.io、Nexus Mods 及其 CDN | `🎮Steam` |
 | `services/steam-account.list` | 登录、共享 API 和 CM | `DIRECT` |
 | `services/steam-download.list` | 国内游戏内容下载节点 | `DIRECT` |
@@ -73,6 +77,10 @@ RULE-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/services/a
 RULE-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/services/microsoft-cdn.list,🏠国内CDN
 RULE-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/services/onedrive.list,☁️OneDrive
 RULE-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/services/microsoft.list,Ⓜ️Microsoft
+RULE-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/services/bilibili.list,📺Bilibili
+RULE-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/services/youtube.list,▶️YouTube
+RULE-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/services/google.list,🔍Google
+RULE-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/services/netflix.list,🎬Netflix
 RULE-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/services/game-mods.list,🎮Steam
 DOMAIN-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/routing/geo-hk.list,🇭🇰香港
 DOMAIN-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/routing/geo-jp.list,🇯🇵日本
@@ -87,6 +95,8 @@ AI 专用规则先于 Google、Microsoft 等通用服务规则。Microsoft Copil
 开发工具与 Dropbox 置于通用 CDN、下载和国内外兜底之前。GitHub Copilot 和 GHCR 随 GitHub。registry.npmjs.org 由通用下载规则处理。JetBrains 默认美国，Dropbox 默认跟随 Proxy。
 
 Apple 智能固定使用美国组，独立于 OpenAI。中国区专用入口和本地例外优先直连。其他 Apple 域名按解析地址判断，CN 直连，其余走 Apple 组。Microsoft 下载和 OneDrive 均先于 Microsoft 通用列表，Copilot 继续独立分流。
+
+先匹配拦截规则和本地例外。Gemini、YouTube 优先于 Google，Google 共享更新资源随 Google。Bilibili 默认直连，Netflix 默认香港。未使用共享 AWS 区域、整段云服务 IP 或通用 User-Agent 识别流媒体。
 
 ## 维护原则
 
