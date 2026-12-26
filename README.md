@@ -112,9 +112,10 @@ RULE-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/services/g
 DOMAIN-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/routing/geo-hk.list,🇭🇰香港
 DOMAIN-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/routing/geo-jp.list,🇯🇵日本
 # After IP blocking and before GEOIP
+RULE-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/routing/lan.list,DIRECT
+# 通用 IP 拦截应在局域网名称之后，避免 DNS 失败提前进入 FINAL
 RULE-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/services/telegram-ip.list,✈️Telegram,no-resolve
 RULE-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/routing/direct.list,DIRECT,extended-matching
-RULE-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/routing/lan.list,DIRECT
 RULE-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/routing/proxy-overrides.list,🚀Proxy
 RULE-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/routing/lan-ip.list,DIRECT,no-resolve
 GEOIP,CN,DIRECT
