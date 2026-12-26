@@ -47,6 +47,10 @@
 | `ai/huggingface.list` | Hugging Face 主站与 API | `🤖AI` |
 | `ai/huggingface-cdn.list` | Hugging Face 大文件与 Xet 存储 | `⬇️下载` |
 | `routing/local-overrides.list` | 本地网络确认过的直连覆盖 | `DIRECT` |
+| `routing/direct.list` | AdGuard 本地资源 | `DIRECT` |
+| `routing/lan.list` | 局域网名称、路由器管理入口与反向解析 | `DIRECT` |
+| `routing/proxy-overrides.list` | Brave 同步和 WDP | `🚀Proxy` |
+| `routing/lan-ip.list` | 局域网、共享地址及组播网段，保留 no-resolve | `DIRECT` |
 | `routing/geo-hk.list` | 必须使用香港出口的域名 | `🇭🇰香港` |
 | `routing/geo-jp.list` | 必须使用日本出口的域名 | `🇯🇵日本` |
 | `reject/ads-telemetry.list` | 已从实际请求确认的广告、追踪和遥测 | `REJECT` |
@@ -109,9 +113,15 @@ DOMAIN-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/routing/
 DOMAIN-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/routing/geo-jp.list,🇯🇵日本
 # After IP blocking and before GEOIP
 RULE-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/services/telegram-ip.list,✈️Telegram,no-resolve
+RULE-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/routing/direct.list,DIRECT,extended-matching
+RULE-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/routing/lan.list,DIRECT
+RULE-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/routing/proxy-overrides.list,🚀Proxy
+RULE-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/routing/lan-ip.list,DIRECT,no-resolve
+GEOIP,CN,DIRECT
+FINAL,🚀Proxy,dns-failed
 ```
 
-拦截规则应放在各类服务规则、国内直连、China IP 和 `FINAL` 之前。服务分流规则应放在通用 CDN、下载、国内/全球兜底和 `FINAL` 之前。Steam 按登录、国内下载、社区、其他服务的顺序匹配。共享的 api.steampowered.com 整个主机走直连。🎮Steam 仅选代理，默认美国。纯 IP 连接不能由域名表识别。
+拦截规则应放在各类服务规则、国内直连、GEOIP 和 `FINAL` 之前。服务分流规则应放在通用 CDN、下载、国内/全球兜底和 `FINAL` 之前。Steam 按登录、国内下载、社区、其他服务的顺序匹配。共享的 api.steampowered.com 整个主机走直连。🎮Steam 仅选代理，默认美国。纯 IP 连接不能由域名表识别。
 
 将 `ai/apple-intelligence.list` 放在 `routing/local-overrides.list` 和 `services/apple.list` 之前，让 `gspe1-ssl.ls.apple.com` 优先于 `ls.apple.com` 的直连规则。`smoot.apple.com` 也用于聚焦和 Safari 等服务的搜索。域名用途见 [Apple 网络要求](https://support.apple.com/zh-cn/101555)。
 
@@ -129,6 +139,7 @@ Discord 附件优先于 Google，Reddit 专用上传地址优先于 Dropbox，Gr
 
 ## 维护原则
 
+- `routing/lan-ip.list` 仅允许校验脚本列出的标准网段。通用流量先匹配明确例外，再由 GEOIP 和 FINAL 分流。
 - 仅 `services/telegram-ip.list` 可记录已审核的公开服务网段，按 [Telegram 官方清单](https://core.telegram.org/resources/cidr.txt) 核对并单列兼容项。不得提交请求日志、设备信息、私人地址或 URL 参数。
 - 新域名必须先确认服务归属和用途，再进入规则集。
 - 纯广告、追踪与非必要遥测进入 `ads-telemetry.list`。
