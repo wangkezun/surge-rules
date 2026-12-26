@@ -1,0 +1,14 @@
+# DNS selection only - tencent
+DOMAIN-SUFFIX,qq.com
+DOMAIN-SUFFIX,gtimg.cn
+DOMAIN-SUFFIX,gtimg.com
+DOMAIN-SUFFIX,tencentmusic.com
+DOMAIN-SUFFIX,cdn-go.cn
+DOMAIN-SUFFIX,smtcdns.net
+DOMAIN-SUFFIX,myapp.com
+DOMAIN-SUFFIX,tencent.com
+DOMAIN-SUFFIX,weixin.com
+DOMAIN-SUFFIX,weixinbridge.com
+DOMAIN-SUFFIX,qqmail.com
+DOMAIN-SUFFIX,wegame.com
+DOMAIN-SUFFIX,myqcloud.com

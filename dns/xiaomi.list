@@ -1,0 +1,9 @@
+# DNS selection only - xiaomi
+DOMAIN-SUFFIX,mi.com
+DOMAIN-SUFFIX,mi-img.com
+DOMAIN-SUFFIX,miui.com
+DOMAIN-SUFFIX,xiaomi.com
+DOMAIN-SUFFIX,xiaomi.cn
+DOMAIN-SUFFIX,xiaomi.net
+DOMAIN-SUFFIX,miwifi.com
+DOMAIN-SUFFIX,mifile.cn

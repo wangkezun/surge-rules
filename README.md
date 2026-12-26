@@ -2,6 +2,26 @@
 
 个人维护的 Surge 服务分流与隐私拦截规则。
 
+## DNS 分流
+
+用于 [Host]，与服务出口独立维护。阿里 CDN 例外应先于 Bilibili，局域网使用系统 DNS。其余域名沿用主配置的加密 DNS。
+
+```ini
+[Host]
+# DNS bootstrap
+dns.alidns.com = 223.5.5.5, 223.6.6.6, 2400:3200:baba::1, 2400:3200::1
+dot.pub = server:119.29.29.29
+doh.pub = server:119.29.29.29
+dns.pub = server:119.29.29.29
+# Ali CDN exceptions precede Bilibili
+RULE-SET:https://raw.githubusercontent.com/wangkezun/surge-rules/main/dns/alibaba.list = server:https://dns.alidns.com/dns-query
+RULE-SET:https://raw.githubusercontent.com/wangkezun/surge-rules/main/dns/tencent.list = server:https://doh.pub/dns-query
+RULE-SET:https://raw.githubusercontent.com/wangkezun/surge-rules/main/dns/bilibili.list = server:https://doh.pub/dns-query
+RULE-SET:https://raw.githubusercontent.com/wangkezun/surge-rules/main/dns/xiaomi.list = server:https://doh.pub/dns-query
+RULE-SET:https://raw.githubusercontent.com/wangkezun/surge-rules/main/dns/baidu.list = server:180.76.76.76
+RULE-SET:https://raw.githubusercontent.com/wangkezun/surge-rules/main/routing/lan.list = server:system
+```
+
 ## 规则集
 
 | 文件 | 用途 | 建议策略 |

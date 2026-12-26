@@ -1,0 +1,15 @@
+# DNS selection only - alibaba
+DOMAIN-SUFFIX,taobao.com
+DOMAIN-SUFFIX,tmall.com
+DOMAIN-SUFFIX,alibaba.com
+DOMAIN-SUFFIX,aliyun.com
+DOMAIN-SUFFIX,aliyuncs.com
+DOMAIN-SUFFIX,alipay.com
+DOMAIN-SUFFIX,alipay.cn
+DOMAIN-SUFFIX,alipay.com.cn
+DOMAIN-SUFFIX,autonavi.com
+DOMAIN-SUFFIX,amap.com
+DOMAIN-SUFFIX,quark.cn
+DOMAIN-SUFFIX,tanx.com
+DOMAIN,upos-sz-estgoss.bilivideo.com
+DOMAIN,upos-sz-mirrorali.bilivideo.com

@@ -15,6 +15,12 @@ jobs:
           set -euo pipefail
           validation_result=0
           while IFS= read -r file; do
+            if [[ "$file" == dns/*.list ]]; then
+              grep -Eq '^DOMAIN(-SUFFIX)?,' "$file"
+              if grep -Ev '^(#.*|DOMAIN(-SUFFIX)?,[a-z0-9-]+(\.[a-z0-9-]+)+)?$' "$file"; then
+                exit 1
+              fi
+            fi
             if [[ "$file" == reject/bilibili-resolve.list ]]; then
               python3 - "$file" <<'CHECK'
           import pathlib, re, sys
@@ -120,5 +126,5 @@ jobs:
               echo "$duplicates"
               validation_result=1
             fi
-          done < <(find ai reject routing services -name '*.list' -type f -print | sort)
+          done < <(find ai dns reject routing services -name '*.list' -type f -print | sort)
           exit "$validation_result"

@@ -1,0 +1,8 @@
+# DNS selection only - baidu
+DOMAIN-SUFFIX,baidu.com
+DOMAIN-SUFFIX,baidu.cn
+DOMAIN-SUFFIX,bdimg.com
+DOMAIN-SUFFIX,bdstatic.com
+DOMAIN-SUFFIX,baidubce.com
+DOMAIN-SUFFIX,baidupcs.com
+DOMAIN-SUFFIX,bcebos.com
