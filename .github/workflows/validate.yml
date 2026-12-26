@@ -79,6 +79,9 @@ jobs:
               continue
             fi
             invalid=$(grep -Ev '^[[:space:]]*(#.*)?$|^(DOMAIN|DOMAIN-SUFFIX),[A-Za-z0-9._-]+$|^\.[A-Za-z0-9._-]+$' "$file" || true)
+            if [[ "$file" == reject/no-drop.list ]]; then
+              invalid=$(printf '%s\n' "$invalid" | grep -Fvx -e 'DOMAIN-WILDCARD,dyp2p-*.douyucdn.cn' -e 'DOMAIN-WILDCARD,p2p-*.douyucdn.cn' -e 'DOMAIN-WILDCARD,p2pchunk-*.douyucdn.cn' -e 'DOMAIN-WILDCARD,p2plive-*.douyucdn.cn' -e 'AND,((PROTOCOL,UDP), (DOMAIN-SUFFIX,googlevideo.com))' || true)
+            fi
             if [[ "$file" == services/steam-account.list ]]; then
               invalid=$(printf '%s\n' "$invalid" | grep -Fvx 'DOMAIN-WILDCARD,cmp*-*.steamserver.net' || true)
             fi

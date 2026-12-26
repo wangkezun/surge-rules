@@ -55,6 +55,8 @@
 | `routing/lan-ip.list` | 局域网、共享地址及组播网段，保留 no-resolve | `DIRECT` |
 | `routing/geo-hk.list` | 必须使用香港出口的域名 | `🇭🇰香港` |
 | `routing/geo-jp.list` | 必须使用日本出口的域名 | `🇯🇵日本` |
+| `reject/drop.list` | 指定遥测端点，先于基础广告库 | `REJECT-DROP,pre-matching` |
+| `reject/no-drop.list` | 音视频及游戏 P2P、Google Video 的 UDP 流量，放在基础广告库后 | `REJECT-NO-DROP,extended-matching` |
 | `reject/ads-telemetry.list` | 已从实际请求确认的广告、追踪和遥测 | `REJECT` |
 | `reject/bilibili-resolve.list` | 仅两个已拦截域名的 HTTPDNS 查询 | REJECT-DROP |
 | `reject/httpdns.list` | 指定解析入口及路径 | REJECT |
@@ -75,9 +77,12 @@
 RULE-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/reject/bilibili-resolve.list,REJECT-DROP
 RULE-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/reject/bilibili-httpdns.list,REJECT-DROP,extended-matching
 RULE-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/reject/ads-telemetry.list,REJECT,extended-matching
+RULE-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/reject/drop.list,REJECT-DROP,pre-matching
+# 基础广告域名库放在这里
 RULE-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/reject/httpdns.list,REJECT,extended-matching
 RULE-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/reject/ad-sdk.list,REJECT,extended-matching
 RULE-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/reject/httpdns-ip.list,REJECT,no-resolve
+RULE-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/reject/no-drop.list,REJECT-NO-DROP,extended-matching
 RULE-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/ai/apple-intelligence.list,🇺🇸美国
 RULE-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/routing/local-overrides.list,DIRECT
 RULE-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/services/steam-account.list,DIRECT

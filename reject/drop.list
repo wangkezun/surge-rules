@@ -1,0 +1,17 @@
+# Windows event collection and settings endpoint
+DOMAIN-SUFFIX,events.data.microsoft.com
+DOMAIN,settings-win.data.microsoft.com
+
+# Bilibili and QQ. Keep pre-matching for direct connections.
+DOMAIN,data.bilibili.com
+DOMAIN,dataflow.biliapi.com
+DOMAIN,h.trace.qq.com
+
+# Dedicated telemetry endpoints
+DOMAIN-SUFFIX,telemetry.mozilla.org
+DOMAIN-SUFFIX,in.applicationinsights.azure.com
+DOMAIN,nom.telemetrydeck.com
+DOMAIN,stats.grafana.org
+DOMAIN,api.segment.io
+DOMAIN-SUFFIX,tracking.miui.com
+DOMAIN-SUFFIX,tracking.intl.miui.com
