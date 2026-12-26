@@ -8,7 +8,6 @@ DOMAIN,upos-sz-302ppio.bilivideo.com
 # QQ Music, video and game peer delivery
 DOMAIN-SUFFIX,p2p.qq.com
 DOMAIN-SUFFIX,p2ptun.qq.com
-DOMAIN-SUFFIX,tp2p.kg.qq.com
 DOMAIN-SUFFIX,stun.qqlive.qq.com
 DOMAIN-SUFFIX,p2pupdate.gamedl.qq.com
 DOMAIN-SUFFIX,p2pupgrade.gamedl.qq.com
