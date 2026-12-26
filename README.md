@@ -25,6 +25,12 @@
 | `services/twitch.list` | Twitch 直播、聊天、视频与静态资源 | `🟣Twitch` |
 | `services/telegram.list` | Telegram 站点、短链、Web 和内容分发 | `✈️Telegram` |
 | `services/telegram-ip.list` | Telegram IPv4 和 IPv6，保留 no-resolve | `✈️Telegram` |
+| `services/epic.list` | Epic 商店、在线服务、Unreal 与游戏更新 | `🎮Epic` |
+| `services/ubisoft.list` | Ubisoft Connect、内容与云存档 | `🎮Ubisoft` |
+| `services/nintendo.list` | Nintendo 账号、商店、主机联网及更新 | `🎮Nintendo` |
+| `services/paypal.list` | PayPal 账号、支付接口及静态资源 | `💳PayPal` |
+| `services/wikipedia.list` | 维基百科、维基媒体与姊妹项目 | `📚Wikipedia` |
+| `services/speedtest.list` | 测速站点和常用服务端域名 | `🛜speedtest` |
 | `services/game-mods.list` | mod.io、Nexus Mods 及其 CDN | `🎮Steam` |
 | `services/steam-account.list` | 登录、共享 API 和 CM | `DIRECT` |
 | `services/steam-download.list` | 国内游戏内容下载节点 | `DIRECT` |
@@ -73,6 +79,12 @@ RULE-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/ai/grok.li
 RULE-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/ai/zed.list,🤖AI
 RULE-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/ai/huggingface.list,🤖AI
 RULE-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/ai/huggingface-cdn.list,⬇️下载
+RULE-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/services/speedtest.list,🛜speedtest,extended-matching
+RULE-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/services/wikipedia.list,📚Wikipedia
+RULE-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/services/paypal.list,💳PayPal
+RULE-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/services/nintendo.list,🎮Nintendo
+RULE-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/services/ubisoft.list,🎮Ubisoft
+RULE-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/services/epic.list,🎮Epic
 RULE-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/services/discord.list,💬Discord
 RULE-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/services/twitter.list,🐦Twitter
 RULE-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/services/reddit.list,📖Reddit
@@ -112,6 +124,8 @@ Apple 智能固定使用美国组，独立于 OpenAI。中国区专用入口和�
 先匹配拦截规则和本地例外。Gemini、YouTube 优先于 Google，Google 共享更新资源随 Google。Bilibili 默认直连，Netflix 默认香港。未使用共享 AWS 区域、整段云服务 IP 或通用 User-Agent 识别流媒体。
 
 Discord 附件优先于 Google，Reddit 专用上传地址优先于 Dropbox，Grok 独立于 X。Telegram 域名和 IP 共用香港优先的策略组，IP 规则位于 IP 拦截之后和 GEOIP 之前。Twitch 默认跟随 Proxy。
+
+测速规则先于 Netflix，fast.com 默认走测速组。第三方自有测速节点按需补充。Ubisoft 国服 CDN 保留本地模块的直连例外。Nintendo 仅按服务域名匹配。PayPal 默认美国，Wikipedia 默认跟随 Proxy。
 
 ## 维护原则
 
