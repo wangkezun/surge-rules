@@ -13,3 +13,6 @@ DOMAIN-SUFFIX,ls.apple.com
 
 # Google service endpoint with a mainland DNS answer
 DOMAIN,services.googleapis.cn
+
+# Hugging Face model downloads
+DOMAIN,us.aws.cdn.hf.co
