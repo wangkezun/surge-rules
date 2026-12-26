@@ -22,3 +22,6 @@ DOMAIN,galaxy-log.gog.com
 
 # YY/DUOWAN usage logging, A/B testing and advertising telemetry
 DOMAIN,mlog.bigda.com
+
+# Qdrant usage statistics
+DOMAIN,telemetry.qdrant.io
