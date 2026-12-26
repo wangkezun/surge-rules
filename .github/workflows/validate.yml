@@ -16,6 +16,9 @@ jobs:
           validation_result=0
           while IFS= read -r file; do
             invalid=$(grep -Ev '^[[:space:]]*(#.*)?$|^(DOMAIN|DOMAIN-SUFFIX),[A-Za-z0-9._-]+$|^\.[A-Za-z0-9._-]+$' "$file" || true)
+            if [[ "$file" == services/steam-account.list ]]; then
+              invalid=$(printf '%s\n' "$invalid" | grep -Fvx 'DOMAIN-WILDCARD,cmp*-*.steamserver.net' || true)
+            fi
             if [[ -n "$invalid" ]]; then
               echo "Invalid lines in $file:"
               echo "$invalid"

@@ -1,3 +1,9 @@
-# Route Steam Community and the storefront through the US group before steam-account.list.
-DOMAIN-SUFFIX,steamcommunity.com
+# Steam storefront, community, support and user content.
 DOMAIN,store.steampowered.com
+DOMAIN,help.steampowered.com
+DOMAIN-SUFFIX,steamcommunity.com
+DOMAIN-SUFFIX,steamusercontent.com
+DOMAIN,steamcommunity-a.akamaihd.net
+DOMAIN,steamstore-a.akamaihd.net
+DOMAIN,steamuserimages-a.akamaihd.net
+DOMAIN,steamusercontent-a.akamaihd.net

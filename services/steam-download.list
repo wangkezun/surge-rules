@@ -1,0 +1,12 @@
+# Mainland game content endpoints. Keep community images and cloud saves separate.
+DOMAIN,dl.steam.clngaa.com
+DOMAIN,dl1.steam.clngaa.com
+DOMAIN,dl.steam.ksyna.com
+DOMAIN,xz.pphimalayanrt.com
+DOMAIN,st.dl.bscstorage.net
+DOMAIN,st.dl.eccdnx.com
+DOMAIN,st.dl.pinyuncloud.com
+DOMAIN,steampipe.steamcontent.tnkjmec.com
+DOMAIN,cdn-ali.content.steamchina.com
+DOMAIN,cdn-qc.content.steamchina.com
+DOMAIN,cdn-ws.content.steamchina.com

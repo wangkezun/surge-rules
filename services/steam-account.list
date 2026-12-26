@@ -1,7 +1,5 @@
-# Route account and connection-manager traffic directly before SteamCN.list.
-# Match the US community and storefront exceptions first.
-
-DOMAIN-SUFFIX,steampowered.com
-DOMAIN-SUFFIX,steamserver.net
-DOMAIN-SUFFIX,steam-chat.com
-DOMAIN-SUFFIX,s.team
+# Login and client connection managers only. The API host also serves other calls.
+DOMAIN,login.steampowered.com
+DOMAIN,api.steampowered.com
+DOMAIN-SUFFIX,cm.steampowered.com
+DOMAIN-WILDCARD,cmp*-*.steamserver.net

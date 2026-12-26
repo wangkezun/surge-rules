@@ -7,8 +7,10 @@
 | 文件 | 用途 | 建议策略 |
 | --- | --- | --- |
 | `services/game-mods.list` | mod.io、Nexus Mods 及其 CDN | `🎮Steam` |
-| `services/steam-community.list` | Steam 社区和商店主站 | `🇺🇸美国` |
-| `services/steam-account.list` | Steam 登录、账户、API 与连接管理 | `DIRECT` |
+| `services/steam-account.list` | 登录、共享 API 和 CM | `DIRECT` |
+| `services/steam-download.list` | 国内游戏内容下载节点 | `DIRECT` |
+| `services/steam-community.list` | 商店、社区、帮助和用户图片 | `🎮Steam` |
+| `services/steam.list` | 其他 Steam 服务及静态资源 | `🎮Steam` |
 | `ai/apple-intelligence.list` | 地区检测、Siri、听写、搜索、Apple 智能扩展和专用云计算 | `🤖OpenAI` |
 | `ai/huggingface.list` | Hugging Face 主站与 API | `🤖AI` |
 | `ai/huggingface-cdn.list` | Hugging Face 大文件与 Xet 存储 | `⬇️下载` |
@@ -32,8 +34,10 @@ RULE-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/reject/bil
 RULE-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/reject/ads-telemetry.list,REJECT,extended-matching
 RULE-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/ai/apple-intelligence.list,🤖OpenAI
 RULE-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/routing/local-overrides.list,DIRECT
-RULE-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/services/steam-community.list,🇺🇸美国
 RULE-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/services/steam-account.list,DIRECT
+RULE-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/services/steam-download.list,DIRECT
+RULE-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/services/steam-community.list,🎮Steam
+RULE-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/services/steam.list,🎮Steam
 RULE-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/ai/huggingface.list,🤖AI
 RULE-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/ai/huggingface-cdn.list,⬇️下载
 RULE-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/services/game-mods.list,🎮Steam
@@ -41,7 +45,7 @@ DOMAIN-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/routing/
 DOMAIN-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/routing/geo-jp.list,🇯🇵日本
 ```
 
-拦截规则应放在各类服务规则、国内直连、China IP 和 `FINAL` 之前。服务分流规则应放在通用 CDN、下载、国内/全球兜底和 `FINAL` 之前。将 `steam-community.list` 放在 `steam-account.list` 前，优先匹配 `store.steampowered.com` 和 Steam 社区。`steam-account.list` 必须以 `DIRECT` 放在第三方 `SteamCN.list` 之前，使共享配置下各设备的 Steam 登录和连接管理保持国内出口一致。
+拦截规则应放在各类服务规则、国内直连、China IP 和 `FINAL` 之前。服务分流规则应放在通用 CDN、下载、国内/全球兜底和 `FINAL` 之前。Steam 按登录、国内下载、社区、其他服务的顺序匹配。共享的 api.steampowered.com 整个主机走直连。🎮Steam 仅选代理，默认美国。纯 IP 连接不能由域名表识别。
 
 将 `ai/apple-intelligence.list` 放在 `routing/local-overrides.list` 和 `apple_cdn.conf` 之前，让 `gspe1-ssl.ls.apple.com` 优先于 `ls.apple.com` 的直连规则。`smoot.apple.com` 也用于聚焦和 Safari 等服务的搜索。域名用途见 [Apple 网络要求](https://support.apple.com/zh-cn/101555)。
 
