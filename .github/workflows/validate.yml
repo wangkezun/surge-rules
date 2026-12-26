@@ -15,6 +15,28 @@ jobs:
           set -euo pipefail
           validation_result=0
           while IFS= read -r file; do
+            if [[ "$file" == services/telegram-ip.list ]]; then
+              python3 - "$file" <<'PY'
+          import ipaddress, pathlib, sys
+          networks = []
+          for line in pathlib.Path(sys.argv[1]).read_text().splitlines():
+              if not line.strip() or line.startswith('#'):
+                  continue
+              kind, cidr, option = line.split(',')
+              net = ipaddress.ip_network(cidr, strict=True)
+              expected = 'IP-CIDR' if net.version == 4 else 'IP-CIDR6'
+              if kind != expected or option != 'no-resolve' or cidr != str(net):
+                  sys.exit('Invalid Telegram rule format')
+              if not net.is_global or net.is_multicast or net.prefixlen < (20 if net.version == 4 else 32):
+                  sys.exit('Invalid public network or overly broad prefix')
+              if any(net.overlaps(n) for n in networks if n.version == net.version):
+                  sys.exit('Overlapping Telegram networks')
+              networks.append(net)
+          if {n.version for n in networks} != {4, 6}:
+              sys.exit('Both IPv4 and IPv6 are required')
+          PY
+              continue
+            fi
             invalid=$(grep -Ev '^[[:space:]]*(#.*)?$|^(DOMAIN|DOMAIN-SUFFIX),[A-Za-z0-9._-]+$|^\.[A-Za-z0-9._-]+$' "$file" || true)
             if [[ "$file" == services/steam-account.list ]]; then
               invalid=$(printf '%s\n' "$invalid" | grep -Fvx 'DOMAIN-WILDCARD,cmp*-*.steamserver.net' || true)

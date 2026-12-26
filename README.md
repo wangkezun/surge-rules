@@ -19,6 +19,12 @@
 | `services/youtube.list` | YouTube、视频分发、缩略图及专用 API | `▶️YouTube` |
 | `services/google.list` | Google 搜索、账号、Gmail、API 和共享资源 | `🔍Google` |
 | `services/netflix.list` | Netflix 播放、图片、设备接口与测速 | `🎬Netflix` |
+| `services/discord.list` | Discord、语音、图片和附件 | `💬Discord` |
+| `services/twitter.list` | X、Twitter、短链及媒体 | `🐦Twitter` |
+| `services/reddit.list` | Reddit 网站、图片及视频 | `📖Reddit` |
+| `services/twitch.list` | Twitch 直播、聊天、视频与静态资源 | `🟣Twitch` |
+| `services/telegram.list` | Telegram 站点、短链、Web 和内容分发 | `✈️Telegram` |
+| `services/telegram-ip.list` | Telegram IPv4 和 IPv6，保留 no-resolve | `✈️Telegram` |
 | `services/game-mods.list` | mod.io、Nexus Mods 及其 CDN | `🎮Steam` |
 | `services/steam-account.list` | 登录、共享 API 和 CM | `DIRECT` |
 | `services/steam-download.list` | 国内游戏内容下载节点 | `DIRECT` |
@@ -67,6 +73,11 @@ RULE-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/ai/grok.li
 RULE-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/ai/zed.list,🤖AI
 RULE-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/ai/huggingface.list,🤖AI
 RULE-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/ai/huggingface-cdn.list,⬇️下载
+RULE-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/services/discord.list,💬Discord
+RULE-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/services/twitter.list,🐦Twitter
+RULE-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/services/reddit.list,📖Reddit
+RULE-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/services/twitch.list,🟣Twitch
+RULE-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/services/telegram.list,✈️Telegram
 RULE-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/services/github.list,🐙GitHub
 RULE-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/services/docker.list,🐳Docker
 RULE-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/services/jetbrains.list,🛠JetBrains
@@ -84,6 +95,8 @@ RULE-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/services/n
 RULE-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/services/game-mods.list,🎮Steam
 DOMAIN-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/routing/geo-hk.list,🇭🇰香港
 DOMAIN-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/routing/geo-jp.list,🇯🇵日本
+# After IP blocking and before GEOIP
+RULE-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/services/telegram-ip.list,✈️Telegram,no-resolve
 ```
 
 拦截规则应放在各类服务规则、国内直连、China IP 和 `FINAL` 之前。服务分流规则应放在通用 CDN、下载、国内/全球兜底和 `FINAL` 之前。Steam 按登录、国内下载、社区、其他服务的顺序匹配。共享的 api.steampowered.com 整个主机走直连。🎮Steam 仅选代理，默认美国。纯 IP 连接不能由域名表识别。
@@ -98,9 +111,11 @@ Apple 智能固定使用美国组，独立于 OpenAI。中国区专用入口和�
 
 先匹配拦截规则和本地例外。Gemini、YouTube 优先于 Google，Google 共享更新资源随 Google。Bilibili 默认直连，Netflix 默认香港。未使用共享 AWS 区域、整段云服务 IP 或通用 User-Agent 识别流媒体。
 
+Discord 附件优先于 Google，Reddit 专用上传地址优先于 Dropbox，Grok 独立于 X。Telegram 域名和 IP 共用香港优先的策略组，IP 规则位于 IP 拦截之后和 GEOIP 之前。Twitch 默认跟随 Proxy。
+
 ## 维护原则
 
-- 只提交域名规则，不提交请求日志、设备名、IP、URL 参数或其他私人数据。
+- 仅 `services/telegram-ip.list` 可记录已审核的公开服务网段，按 [Telegram 官方清单](https://core.telegram.org/resources/cidr.txt) 核对并单列兼容项。不得提交请求日志、设备信息、私人地址或 URL 参数。
 - 新域名必须先确认服务归属和用途，再进入规则集。
 - 纯广告、追踪与非必要遥测进入 `ads-telemetry.list`。
 - 可能影响同步、诊断、奖励或产品可选功能的项目进入 `optional-telemetry.list`，不自动订阅；部分客户端被拦截后会高频重试，应优先在客户端设置中关闭遥测。
