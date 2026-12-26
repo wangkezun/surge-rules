@@ -55,6 +55,7 @@
 | `routing/lan-ip.list` | 局域网、共享地址及组播网段，保留 no-resolve | `DIRECT` |
 | `routing/geo-hk.list` | 必须使用香港出口的域名 | `🇭🇰香港` |
 | `routing/geo-jp.list` | 必须使用日本出口的域名 | `🇯🇵日本` |
+| `reject/ip.list` | IP 防护快照，局域网名称之后、局域网网段之前 | `REJECT-DROP` |
 | `reject/drop.list` | 指定遥测端点，先于基础广告库 | `REJECT-DROP,pre-matching` |
 | `reject/no-drop.list` | 音视频及游戏 P2P、Google Video 的 UDP 流量，放在基础广告库后 | `REJECT-NO-DROP,extended-matching` |
 | `reject/ads-telemetry.list` | 已从实际请求确认的广告、追踪和遥测 | `REJECT` |
@@ -131,6 +132,7 @@ RULE-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/services/c
 RULE-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/services/download.list,⬇️下载,extended-matching
 RULE-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/routing/lan.list,DIRECT
 # 通用 IP 拦截应在局域网名称之后，避免 DNS 失败提前进入 FINAL
+RULE-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/reject/ip.list,REJECT-DROP
 RULE-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/services/telegram-ip.list,✈️Telegram,no-resolve
 RULE-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/routing/direct.list,DIRECT,extended-matching
 RULE-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/routing/proxy-overrides.list,🚀Proxy
@@ -158,7 +160,8 @@ Discord 附件优先于 Google，Reddit 专用上传地址优先于 Dropbox，Gr
 ## 维护原则
 
 - `routing/lan-ip.list` 仅允许校验脚本列出的标准网段。通用流量先匹配明确例外，再由 GEOIP 和 FINAL 分流。
-- 仅 `services/telegram-ip.list` 可记录已审核的公开服务网段，按 [Telegram 官方清单](https://core.telegram.org/resources/cidr.txt) 核对并单列兼容项。HTTPDNS 地址仅限审核过的单个公网地址。不得提交请求日志、设备信息、私人地址、签名或真实查询串。静态匹配只使用公开域名和固定参数名。
+- [IP 防护快照](reject/ip.list) 基于 [SukkaW/Surge](https://github.com/SukkaW/Surge) 的 2026-12-17 版本，见[许可文本](reject/ip.LICENSE.txt)。移除 ASN 与私网段，保留两个特殊地址规则及原有解析选项。上游变更只用于人工复核。已暂停通用 URL 正则，专用 HTTPDNS 规则继续生效。
+- `services/telegram-ip.list` 可记录已审核的公开服务网段，按 [Telegram 官方清单](https://core.telegram.org/resources/cidr.txt) 核对并单列兼容项。HTTPDNS 地址仅限审核过的单个公网地址。不得提交请求日志、设备信息、私人地址、签名或真实查询串。静态匹配只使用公开域名和固定参数名。
 - 新域名必须先确认服务归属和用途，再进入规则集。
 - 纯广告、追踪与非必要遥测进入 `ads-telemetry.list`。
 - 可能影响同步、诊断、奖励或产品可选功能的项目进入 `optional-telemetry.list`，不自动订阅；部分客户端被拦截后会高频重试，应优先在客户端设置中关闭遥测。

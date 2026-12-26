@@ -45,6 +45,30 @@ jobs:
           CHECK
               continue
             fi
+            if [[ "$file" == reject/ip.list ]]; then
+              python3 - "$file" <<'IPCHECK'
+          import ipaddress, pathlib, sys
+          reserved = {'IP-CIDR,0.0.0.0/24', 'IP-CIDR,169.254.169.254/32,no-resolve'}
+          seen = set()
+          for row in pathlib.Path(sys.argv[1]).read_text().splitlines():
+              if not row.strip() or row.startswith('#'):
+                  continue
+              parts = row.split(',')
+              net = ipaddress.ip_network(parts[1], strict=True)
+              kind = 'IP-CIDR' if net.version == 4 else 'IP-CIDR6'
+              if parts[:2] != [kind, str(net)] or parts[2:] not in ([], ['no-resolve']):
+                  sys.exit('Invalid IP rule')
+              if row not in reserved and (not net.is_global or net.is_multicast or net.prefixlen < (30 if net.version == 4 else 128)):
+                  sys.exit('Non-public or overly broad IP rule')
+              reserved.discard(row)
+              if any(addr in seen for addr in net):
+                  sys.exit('Overlapping IP rules')
+              seen.update(net)
+          if reserved or len(seen) < 257:
+              sys.exit('Missing reserved address guards')
+          IPCHECK
+              continue
+            fi
             if [[ "$file" == routing/lan-ip.list ]]; then
               python3 - "$file" <<'LANPY'
           import pathlib, sys
