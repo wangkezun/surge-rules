@@ -1,5 +1,5 @@
-# Steam account, store and connection-manager traffic.
-# Use DIRECT before SteamCN.list. Steam Community has a separate US rule.
+# Route account and connection-manager traffic directly before SteamCN.list.
+# Match the US community and storefront exceptions first.
 
 DOMAIN-SUFFIX,steampowered.com
 DOMAIN-SUFFIX,steamserver.net

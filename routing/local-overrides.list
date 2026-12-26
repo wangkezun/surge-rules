@@ -1,5 +1,5 @@
 # Local routing overrides derived from this network's observed traffic.
-# Keep this RULE-SET before service-specific, CDN, and download rules.
+# Keep this RULE-SET after Apple Intelligence and before general CDN and download rules.
 
 # Mainland download/CDN endpoints
 DOMAIN,cn.download.nvidia.com
