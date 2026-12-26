@@ -1,6 +1,9 @@
 # Apple Intelligence, Siri and search
 # https://support.apple.com/101555
-# Place before Apple CDN rules, after local routing overrides.
+# Place before local-overrides.list to override its ls.apple.com suffix.
+
+# Apple region detection
+DOMAIN,gspe1-ssl.ls.apple.com
 
 # Siri, dictation and search (also used by Spotlight and Safari)
 DOMAIN,guzzoni.apple.com
