@@ -1,0 +1,8 @@
+# mod.io website, API and media/file CDN
+DOMAIN-SUFFIX,mod.io
+DOMAIN-SUFFIX,modapi.io
+DOMAIN-SUFFIX,modcdn.io
+
+# Nexus Mods website, API, static delivery and file CDN
+DOMAIN-SUFFIX,nexusmods.com
+DOMAIN-SUFFIX,nexus-cdn.com
