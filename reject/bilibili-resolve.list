@@ -1,0 +1,3 @@
+# Only HTTPDNS lookups of two blocked Bilibili hosts. Place before generic rejection.
+URL-REGEX,^http://(?:httpdns\.bilivideo\.com|101\.91\.140\.224|122\.9\.13\.79|101\.91\.140\.124|122\.9\.15\.129|122\.9\.7\.134|116\.63\.10\.135|117\.144\.238\.29|117\.185\.228\.108)(?::80)?/resolve\?host=(?:dataflow\.biliapi\.com|cm\.bilibili\.com)(?:&|$)
+URL-REGEX,^http://(?:203\.119\.238\.240|203\.119\.238\.194|203\.119\.204\.80|203\.119\.206\.9|203\.119\.206\.8)(?::80)?/[0-9]+/resolve\?host=(?:dataflow\.biliapi\.com|cm\.bilibili\.com)(?:&|$)

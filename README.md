@@ -56,6 +56,10 @@
 | `routing/geo-hk.list` | 必须使用香港出口的域名 | `🇭🇰香港` |
 | `routing/geo-jp.list` | 必须使用日本出口的域名 | `🇯🇵日本` |
 | `reject/ads-telemetry.list` | 已从实际请求确认的广告、追踪和遥测 | `REJECT` |
+| `reject/bilibili-resolve.list` | 仅两个已拦截域名的 HTTPDNS 查询 | REJECT-DROP |
+| `reject/httpdns.list` | 指定解析入口及路径 | REJECT |
+| `reject/ad-sdk.list` | 广告与统计服务 | REJECT |
+| `reject/httpdns-ip.list` | 明确的解析地址，禁止触发 DNS 查询 | REJECT |
 | `reject/bilibili-httpdns.list` | Bilibili 遥测及其 HTTPDNS 重试抑制 | `REJECT-DROP` |
 | `reject/optional-telemetry.list` | 可能影响可选功能的遥测，不默认启用 | `REJECT` |
 
@@ -68,8 +72,12 @@
 ## Surge 配置
 
 ```ini
+RULE-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/reject/bilibili-resolve.list,REJECT-DROP
 RULE-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/reject/bilibili-httpdns.list,REJECT-DROP,extended-matching
 RULE-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/reject/ads-telemetry.list,REJECT,extended-matching
+RULE-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/reject/httpdns.list,REJECT,extended-matching
+RULE-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/reject/ad-sdk.list,REJECT,extended-matching
+RULE-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/reject/httpdns-ip.list,REJECT,no-resolve
 RULE-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/ai/apple-intelligence.list,🇺🇸美国
 RULE-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/routing/local-overrides.list,DIRECT
 RULE-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/services/steam-account.list,DIRECT
@@ -145,7 +153,7 @@ Discord 附件优先于 Google，Reddit 专用上传地址优先于 Dropbox，Gr
 ## 维护原则
 
 - `routing/lan-ip.list` 仅允许校验脚本列出的标准网段。通用流量先匹配明确例外，再由 GEOIP 和 FINAL 分流。
-- 仅 `services/telegram-ip.list` 可记录已审核的公开服务网段，按 [Telegram 官方清单](https://core.telegram.org/resources/cidr.txt) 核对并单列兼容项。不得提交请求日志、设备信息、私人地址或 URL 参数。
+- 仅 `services/telegram-ip.list` 可记录已审核的公开服务网段，按 [Telegram 官方清单](https://core.telegram.org/resources/cidr.txt) 核对并单列兼容项。HTTPDNS 地址仅限审核过的单个公网地址。不得提交请求日志、设备信息、私人地址、签名或真实查询串。静态匹配只使用公开域名和固定参数名。
 - 新域名必须先确认服务归属和用途，再进入规则集。
 - 纯广告、追踪与非必要遥测进入 `ads-telemetry.list`。
 - 可能影响同步、诊断、奖励或产品可选功能的项目进入 `optional-telemetry.list`，不自动订阅；部分客户端被拦截后会高频重试，应优先在客户端设置中关闭遥测。

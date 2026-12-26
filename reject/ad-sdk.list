@@ -1,0 +1,13 @@
+# Specific ad and measurement endpoints. Avoid blanket SDK keywords.
+DOMAIN-SUFFIX,iadsdk.apple.com
+DOMAIN,log.mmstat.com
+DOMAIN,api-js.mixpanel.com
+DOMAIN,js.iterable.com
+DOMAIN,api.iterable.com
+DOMAIN-SUFFIX,adtech.redventures.io
+DOMAIN-SUFFIX,advertising.com
+DOMAIN-SUFFIX,histats.com
+DOMAIN-SUFFIX,scorecardresearch.com
+DOMAIN-SUFFIX,omtrdc.net
+DOMAIN-SUFFIX,crazyegg.com
+DOMAIN-SUFFIX,rubiconproject.com
