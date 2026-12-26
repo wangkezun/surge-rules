@@ -1,0 +1,24 @@
+# AdGuard filter and security data
+DOMAIN,filters.adtidy.org
+DOMAIN,sb.adtidy.org
+DOMAIN,crlite-records.adtidy.org
+DOMAIN,crlite-attach.adtidy.org
+DOMAIN,userscripts.adtidy.org
+
+# Brave security and configuration
+DOMAIN,safebrowsing.brave.com
+DOMAIN,variations.brave.com
+
+# Web libraries and fonts
+DOMAIN,cdn.jsdelivr.net
+DOMAIN,cdnjs.cloudflare.com
+DOMAIN,unpkg.com
+DOMAIN,use.fontawesome.com
+DOMAIN,use.typekit.net
+
+# Game resources
+DOMAIN,content.overwolf.com
+DOMAIN,media.forgecdn.net
+DOMAIN,mediafilez.forgecdn.net
+DOMAIN,edge.forgecdn.net
+DOMAIN,mrkt.forgecdn.net

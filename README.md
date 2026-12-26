@@ -47,6 +47,8 @@
 | `ai/huggingface.list` | Hugging Face 主站与 API | `🤖AI` |
 | `ai/huggingface-cdn.list` | Hugging Face 大文件与 Xet 存储 | `⬇️下载` |
 | `routing/local-overrides.list` | 本地网络确认过的直连覆盖 | `DIRECT` |
+| `services/cdn.list` | 海外静态资源、安全数据与游戏资源 | `🌐海外CDN` |
+| `services/download.list` | 系统更新、应用下载与软件包仓库 | `⬇️下载` |
 | `routing/direct.list` | AdGuard 本地资源 | `DIRECT` |
 | `routing/lan.list` | 局域网名称、路由器管理入口与反向解析 | `DIRECT` |
 | `routing/proxy-overrides.list` | Brave 同步和 WDP | `🚀Proxy` |
@@ -111,7 +113,9 @@ RULE-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/services/n
 RULE-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/services/game-mods.list,🎮Steam
 DOMAIN-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/routing/geo-hk.list,🇭🇰香港
 DOMAIN-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/routing/geo-jp.list,🇯🇵日本
-# After IP blocking and before GEOIP
+# Explicit resource hosts after service and region rules
+RULE-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/services/cdn.list,🌐海外CDN,extended-matching
+RULE-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/services/download.list,⬇️下载,extended-matching
 RULE-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/routing/lan.list,DIRECT
 # 通用 IP 拦截应在局域网名称之后，避免 DNS 失败提前进入 FINAL
 RULE-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/services/telegram-ip.list,✈️Telegram,no-resolve
@@ -128,7 +132,7 @@ FINAL,🚀Proxy,dns-failed
 
 AI 专用规则先于 Google、Microsoft 等通用服务规则。Microsoft Copilot 单独分流，GitHub Copilot 仍随 GitHub。共享验证码、支付和日志服务按各自规则处理。Grok 和 Zed 默认共用 AI 组，可按需分开。
 
-开发工具与 Dropbox 置于通用 CDN、下载和国内外兜底之前。GitHub Copilot 和 GHCR 随 GitHub。registry.npmjs.org 由通用下载规则处理。JetBrains 默认美国，Dropbox 默认跟随 Proxy。
+开发工具与 Dropbox 置于通用 CDN、下载和国内外兜底之前。GitHub Copilot 和 GHCR 随 GitHub。registry.npmjs.org 由下载列表处理。CDN 与下载仅收录明确的主机名，跳过共享云平台后缀、时间同步与通用证书查询。JetBrains 默认美国，Dropbox 默认跟随 Proxy。
 
 Apple 智能固定使用美国组，独立于 OpenAI。中国区专用入口和本地例外优先直连。其他 Apple 域名按解析地址判断，CN 直连，其余走 Apple 组。Microsoft 下载和 OneDrive 均先于 Microsoft 通用列表，Copilot 继续独立分流。
 

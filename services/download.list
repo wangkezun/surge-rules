@@ -1,0 +1,43 @@
+# Debian and Ubuntu
+DOMAIN,deb.debian.org
+DOMAIN,security.debian.org
+DOMAIN,archive.ubuntu.com
+DOMAIN,security.ubuntu.com
+DOMAIN,ubuntu-mirror-1.ps6.canonical.com
+DOMAIN,ubuntu-mirror-2.ps6.canonical.com
+DOMAIN,ubuntu-mirror-3.ps6.canonical.com
+
+# Brave updates
+DOMAIN,go-updater.brave.com
+DOMAIN,brave-core-ext.s3.brave.com
+DOMAIN,componentupdater.brave.com
+DOMAIN,extensionupdater.brave.com
+DOMAIN,updates.bravesoftware.com
+DOMAIN,updates-cdn.bravesoftware.com
+DOMAIN,brave-browser-apt-release.s3.brave.com
+
+# Hardware and firmware
+DOMAIN,ngx.download.nvidia.com
+DOMAIN,download.nvidia.com
+DOMAIN,us.download.nvidia.com
+DOMAIN,download01.logi.com
+DOMAIN,cdn.fwupd.org
+
+# Application updates
+DOMAIN,updates.istatmenus.app
+DOMAIN,cache.agilebits.com
+DOMAIN,app-updates.agilebits.com
+DOMAIN,releases.warp.dev
+DOMAIN,releases.obsidian.md
+DOMAIN,update.greasyfork.org
+
+# Package registries and toolchains
+DOMAIN,registry.npmjs.org
+DOMAIN,registry.yarnpkg.com
+DOMAIN,pypi.org
+DOMAIN,files.pythonhosted.org
+DOMAIN,static.rust-lang.org
+DOMAIN,index.crates.io
+DOMAIN,static.crates.io
+DOMAIN,releases.astral.sh
+DOMAIN,formulae.brew.sh
