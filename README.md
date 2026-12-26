@@ -10,12 +10,17 @@
 | `services/docker.list` | Docker Hub、认证、镜像和客户端更新 | `🐳Docker` |
 | `services/jetbrains.list` | JetBrains IDE、插件市场、账号和 Kotlin | `🛠JetBrains` |
 | `services/dropbox.list` | Dropbox 客户端、API、文件及静态资源 | `📦Dropbox` |
+| `services/apple-cn.list` | 中国区 Apple 与 iCloud 服务 | `DIRECT` |
+| `services/apple.list` | Apple、iCloud、App Store 和内容分发 | `🍎Apple` |
+| `services/microsoft-cdn.list` | Windows、Office 与开发工具下载 | `🏠国内CDN` |
+| `services/onedrive.list` | OneDrive、文件存储和 SharePoint | `☁️OneDrive` |
+| `services/microsoft.list` | Microsoft 账号、Office、Windows、Bing 与 Xbox | `Ⓜ️Microsoft` |
 | `services/game-mods.list` | mod.io、Nexus Mods 及其 CDN | `🎮Steam` |
 | `services/steam-account.list` | 登录、共享 API 和 CM | `DIRECT` |
 | `services/steam-download.list` | 国内游戏内容下载节点 | `DIRECT` |
 | `services/steam-community.list` | 商店、社区、帮助和用户图片 | `🎮Steam` |
 | `services/steam.list` | 其他 Steam 服务及静态资源 | `🎮Steam` |
-| `ai/apple-intelligence.list` | 地区检测、Siri、听写、搜索、Apple 智能扩展和专用云计算 | `🤖OpenAI` |
+| `ai/apple-intelligence.list` | 地区检测、Siri、听写、搜索、Apple 智能扩展和专用云计算 | `🇺🇸美国` |
 | `ai/anthropic.list` | Claude 与 Anthropic | `🤖Claude` |
 | `ai/openai.list` | ChatGPT、Codex、OpenAI API 和 Sora | `🤖OpenAI` |
 | `ai/copilot.list` | Microsoft Copilot 专用主机 | `🤖Copilot` |
@@ -43,7 +48,7 @@
 ```ini
 RULE-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/reject/bilibili-httpdns.list,REJECT-DROP,extended-matching
 RULE-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/reject/ads-telemetry.list,REJECT,extended-matching
-RULE-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/ai/apple-intelligence.list,🤖OpenAI
+RULE-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/ai/apple-intelligence.list,🇺🇸美国
 RULE-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/routing/local-overrides.list,DIRECT
 RULE-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/services/steam-account.list,DIRECT
 RULE-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/services/steam-download.list,DIRECT
@@ -62,6 +67,12 @@ RULE-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/services/g
 RULE-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/services/docker.list,🐳Docker
 RULE-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/services/jetbrains.list,🛠JetBrains
 RULE-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/services/dropbox.list,📦Dropbox
+RULE-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/services/apple-cn.list,DIRECT
+AND,((RULE-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/services/apple.list),(GEOIP,CN)),DIRECT
+RULE-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/services/apple.list,🍎Apple
+RULE-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/services/microsoft-cdn.list,🏠国内CDN
+RULE-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/services/onedrive.list,☁️OneDrive
+RULE-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/services/microsoft.list,Ⓜ️Microsoft
 RULE-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/services/game-mods.list,🎮Steam
 DOMAIN-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/routing/geo-hk.list,🇭🇰香港
 DOMAIN-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/routing/geo-jp.list,🇯🇵日本
@@ -69,11 +80,13 @@ DOMAIN-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/routing/
 
 拦截规则应放在各类服务规则、国内直连、China IP 和 `FINAL` 之前。服务分流规则应放在通用 CDN、下载、国内/全球兜底和 `FINAL` 之前。Steam 按登录、国内下载、社区、其他服务的顺序匹配。共享的 api.steampowered.com 整个主机走直连。🎮Steam 仅选代理，默认美国。纯 IP 连接不能由域名表识别。
 
-将 `ai/apple-intelligence.list` 放在 `routing/local-overrides.list` 和 `apple_cdn.conf` 之前，让 `gspe1-ssl.ls.apple.com` 优先于 `ls.apple.com` 的直连规则。`smoot.apple.com` 也用于聚焦和 Safari 等服务的搜索。域名用途见 [Apple 网络要求](https://support.apple.com/zh-cn/101555)。
+将 `ai/apple-intelligence.list` 放在 `routing/local-overrides.list` 和 `services/apple.list` 之前，让 `gspe1-ssl.ls.apple.com` 优先于 `ls.apple.com` 的直连规则。`smoot.apple.com` 也用于聚焦和 Safari 等服务的搜索。域名用途见 [Apple 网络要求](https://support.apple.com/zh-cn/101555)。
 
 AI 专用规则先于 Google、Microsoft 等通用服务规则。Microsoft Copilot 单独分流，GitHub Copilot 仍随 GitHub。共享验证码、支付和日志服务按各自规则处理。Grok 和 Zed 默认共用 AI 组，可按需分开。
 
 开发工具与 Dropbox 置于通用 CDN、下载和国内外兜底之前。GitHub Copilot 和 GHCR 随 GitHub。registry.npmjs.org 由通用下载规则处理。JetBrains 默认美国，Dropbox 默认跟随 Proxy。
+
+Apple 智能固定使用美国组，独立于 OpenAI。中国区专用入口和本地例外优先直连。其他 Apple 域名按解析地址判断，CN 直连，其余走 Apple 组。Microsoft 下载和 OneDrive 均先于 Microsoft 通用列表，Copilot 继续独立分流。
 
 ## 维护原则
 

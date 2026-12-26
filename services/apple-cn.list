@@ -1,0 +1,5 @@
+# 中国区 Apple 与 iCloud 服务
+DOMAIN-SUFFIX,apple.com.cn
+DOMAIN-SUFFIX,icloud.com.cn
+DOMAIN-SUFFIX,cn.apple.com
+DOMAIN,gs-loc-cn.apple.com

@@ -15,3 +15,8 @@ DOMAIN,apple-relay.apple.com
 # Private Cloud Compute
 DOMAIN,apple-relay.cloudflare.com
 DOMAIN,apple-relay.fastly-edge.com
+DOMAIN,cp4.cloudflare.com
+
+# Keep these Apple search and Intelligence feedback endpoints on the US route.
+DOMAIN,api.smoot.apple.cn
+DOMAIN,appleintelligencefeedback.care.apple.com
