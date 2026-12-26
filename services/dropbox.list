@@ -1,0 +1,6 @@
+# Dropbox 客户端、API、文件及静态资源
+DOMAIN-SUFFIX,dropbox.com
+DOMAIN-SUFFIX,dropboxapi.com
+DOMAIN-SUFFIX,dropboxusercontent.com
+DOMAIN-SUFFIX,dropboxstatic.com
+DOMAIN-SUFFIX,getdropbox.com

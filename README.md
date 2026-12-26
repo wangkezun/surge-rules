@@ -6,6 +6,10 @@
 
 | 文件 | 用途 | 建议策略 |
 | --- | --- | --- |
+| `services/github.list` | GitHub、Raw、Releases、GHCR 和 GitHub Copilot | `🐙GitHub` |
+| `services/docker.list` | Docker Hub、认证、镜像和客户端更新 | `🐳Docker` |
+| `services/jetbrains.list` | JetBrains IDE、插件市场、账号和 Kotlin | `🛠JetBrains` |
+| `services/dropbox.list` | Dropbox 客户端、API、文件及静态资源 | `📦Dropbox` |
 | `services/game-mods.list` | mod.io、Nexus Mods 及其 CDN | `🎮Steam` |
 | `services/steam-account.list` | 登录、共享 API 和 CM | `DIRECT` |
 | `services/steam-download.list` | 国内游戏内容下载节点 | `DIRECT` |
@@ -54,6 +58,10 @@ RULE-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/ai/grok.li
 RULE-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/ai/zed.list,🤖AI
 RULE-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/ai/huggingface.list,🤖AI
 RULE-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/ai/huggingface-cdn.list,⬇️下载
+RULE-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/services/github.list,🐙GitHub
+RULE-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/services/docker.list,🐳Docker
+RULE-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/services/jetbrains.list,🛠JetBrains
+RULE-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/services/dropbox.list,📦Dropbox
 RULE-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/services/game-mods.list,🎮Steam
 DOMAIN-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/routing/geo-hk.list,🇭🇰香港
 DOMAIN-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/routing/geo-jp.list,🇯🇵日本
@@ -64,6 +72,8 @@ DOMAIN-SET,https://raw.githubusercontent.com/wangkezun/surge-rules/main/routing/
 将 `ai/apple-intelligence.list` 放在 `routing/local-overrides.list` 和 `apple_cdn.conf` 之前，让 `gspe1-ssl.ls.apple.com` 优先于 `ls.apple.com` 的直连规则。`smoot.apple.com` 也用于聚焦和 Safari 等服务的搜索。域名用途见 [Apple 网络要求](https://support.apple.com/zh-cn/101555)。
 
 AI 专用规则先于 Google、Microsoft 等通用服务规则。Microsoft Copilot 单独分流，GitHub Copilot 仍随 GitHub。共享验证码、支付和日志服务按各自规则处理。Grok 和 Zed 默认共用 AI 组，可按需分开。
+
+开发工具与 Dropbox 置于通用 CDN、下载和国内外兜底之前。GitHub Copilot 和 GHCR 随 GitHub。registry.npmjs.org 由通用下载规则处理。JetBrains 默认美国，Dropbox 默认跟随 Proxy。
 
 ## 维护原则
 
